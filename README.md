@@ -22,3 +22,10 @@ Open `http://localhost:8080`.
 ## Deploying
 
 Deploy the folder's contents (`index.html` + `coi-serviceworker.js`) together — if the service worker file is missing, the app still works, just without the multi-threading speedup.
+
+## AI search and crawlers
+
+- `llms.txt` and `llms-full.txt` (llmstxt.org format) describe Bg Free in plain text for ChatGPT, Claude, Perplexity, Gemini and other assistants. Update them when features or FAQ answers change.
+- `robots.txt` names the AI search and assistant crawlers as allowed, and keeps the old `/v1/`–`/v3/` copies out of indexes.
+- Each page carries JSON-LD (`WebSite`, `Organization`, `WebPage`, `WebApplication`, `HowTo` and `FAQPage` on the home page; `AboutPage`/`WebPage` with breadcrumbs elsewhere).
+- IndexNow: the key file is `c8551b998f9bd5720255dd33f31b7792.txt`. `.github/workflows/indexnow.yml` runs `node scripts/indexnow.mjs` after every push to `main`, which pings Bing and the other IndexNow engines.
