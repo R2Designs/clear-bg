@@ -1,4 +1,44 @@
+# Bg Free (bgfree.in) - a free background remover that runs in the browser.
+# Everyone may crawl the site. The AI search and assistant crawlers are also named
+# below so they stay allowed even if the "*" group is ever tightened.
+# A crawler that matches a named group ignores "*", so each group repeats the rules.
+# /v1/ /v2/ /v3/ are old development copies of the home page, kept out of indexes
+# so search engines and AI answers point at https://bgfree.in/ instead.
+
 User-agent: *
 Allow: /
+Disallow: /v1/
+Disallow: /v2/
+Disallow: /v3/
+
+# OpenAI (ChatGPT search, ChatGPT browsing, training)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+# Anthropic (Claude search, Claude browsing, training)
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Google Gemini and AI Overviews, Apple Intelligence
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+# Microsoft Copilot and ChatGPT web results use Bing's index
+User-agent: Bingbot
+# Others
+User-agent: Amzn-SearchBot
+User-agent: DuckAssistBot
+User-agent: Meta-WebIndexer
+User-agent: Meta-ExternalAgent
+User-agent: MistralAI-Index
+User-agent: MistralAI-User
+User-agent: CCBot
+Allow: /
+Disallow: /v1/
+Disallow: /v2/
+Disallow: /v3/
 
 Sitemap: https://bgfree.in/sitemap.xml

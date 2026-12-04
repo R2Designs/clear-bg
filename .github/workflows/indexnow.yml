@@ -1,0 +1,29 @@
+# After GitHub Pages publishes a push to main, tell Bing and the other IndexNow engines
+# which pages changed, so AI search built on Bing (Copilot, ChatGPT search) sees updates fast.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Wait for the IndexNow key file to be live
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS https://bgfree.in/c8551b998f9bd5720255dd33f31b7792.txt | grep -q c8551b998f9bd5720255dd33f31b7792; then
+              sleep 60  # give Pages a moment to finish publishing the rest of the push
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "Key file never went live" >&2
+          exit 1
+      - run: node scripts/indexnow.mjs
