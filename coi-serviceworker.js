@@ -14,7 +14,10 @@
   Deploy this file alongside the HTML page it's referenced from — same
   directory, so its service-worker scope covers the page.
 */
-const COEP = "require-corp";
+// "credentialless" keeps crossOriginIsolated (fast multithreaded WASM) in
+// Chrome/Edge/Firefox while still letting third-party ad scripts and images
+// load. "require-corp" blocked every ad network.
+const COEP = "credentialless";
 const COOP = "same-origin";
 
 if (typeof window === "undefined") {
@@ -23,8 +26,11 @@ if (typeof window === "undefined") {
   self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
   self.addEventListener("fetch", (event) => {
-    const request = event.request;
+    let request = event.request;
     if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
+    // Under COEP "credentialless", Chrome only accepts opaque (no-cors)
+    // third-party responses that were fetched without cookies.
+    if (request.mode === "no-cors") request = new Request(request, { credentials: "omit" });
 
     event.respondWith(
       fetch(request)
