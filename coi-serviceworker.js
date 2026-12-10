@@ -26,11 +26,13 @@ if (typeof window === "undefined") {
   self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
   self.addEventListener("fetch", (event) => {
-    let request = event.request;
+    const request = event.request;
     if (request.cache === "only-if-cached" && request.mode !== "same-origin") return;
-    // Under COEP "credentialless", Chrome only accepts opaque (no-cors)
-    // third-party responses that were fetched without cookies.
-    if (request.mode === "no-cors") request = new Request(request, { credentials: "omit" });
+    // Only same-origin responses need the COOP/COEP headers. Third-party
+    // requests (ad scripts, ad images, model weights) are left to the
+    // browser, which under COEP "credentialless" fetches them without
+    // cookies by itself. Proxying them here made ad images fail.
+    if (new URL(request.url).origin !== self.location.origin) return;
 
     event.respondWith(
       fetch(request)
