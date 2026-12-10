@@ -32,7 +32,11 @@ if (typeof window === "undefined") {
     // requests (ad scripts, ad images, model weights) are left to the
     // browser, which under COEP "credentialless" fetches them without
     // cookies by itself. Proxying them here made ad images fail.
-    if (new URL(request.url).origin !== self.location.origin) return;
+    const url = new URL(request.url);
+    if (url.origin !== self.location.origin) return;
+    // Ad host pages under /ads/ run in <iframe credentialless> and must NOT
+    // be isolated, or Adsterra's nested ad iframes would be blocked.
+    if (url.pathname.startsWith("/ads/")) return;
 
     event.respondWith(
       fetch(request)

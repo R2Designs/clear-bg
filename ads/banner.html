@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex" />
+<title>Ad</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+</head>
+<body>
+<!--
+  Adsterra display banner host. Loaded by index.html in an
+  <iframe credentialless> so the main page can stay cross-origin isolated
+  (needed for fast multithreaded background removal) while Adsterra's
+  own ad iframe loads normally in here.
+  Usage: /ads/banner.html?k=<adsterra key>&w=<width>&h=<height>
+-->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var key = q.get("k"), w = +q.get("w"), h = +q.get("h");
+  if (!/^[a-f0-9]{32}$/.test(key || "") || !w || !h) return;
+  window.atOptions = { key: key, format: "iframe", height: h, width: w, params: {} };
+  var s = document.createElement("script");
+  s.setAttribute("data-cfasync", "false");
+  s.src = "https://bauval.org/22/" + key;
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

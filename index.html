@@ -275,6 +275,8 @@
   /* ---------- workspace ---------- */
   .ad-slot { max-width: 728px; margin: 28px auto 0; text-align: center; overflow: hidden; }
   .ad-slot:empty { display: none; }
+  .ad-slot iframe { display: block; margin: 0 auto; border: 0; max-width: 100%; }
+  .ad-box { margin-top: 56px; }
   .workspace { display: none; }
   .workspace.on { display: block; }
 
@@ -946,6 +948,9 @@
     <section class="info-section">
       <p>Bg Free automatically removes the background from a photo — people, products, or objects — right in your browser. Upload a JPG, PNG, or WEBP file and get back a transparent PNG in a few seconds to a couple of minutes, depending on your device. There's no signup, no watermark, and no limit on how many images you process, because there's no server-side cost to recover: the image processing runs entirely on your own device.</p>
     </section>
+
+    <!-- Adsterra Banner 300x250 (300x250_1) -->
+    <div class="ad-slot ad-box"><iframe credentialless loading="lazy" src="/ads/banner.html?k=6fab8ef0244218c93412b25156a17b28&amp;w=300&amp;h=250" width="300" height="250" scrolling="no" frameborder="0" title="Advertisement"></iframe></div>
   </div>
 
   <section class="faq" id="faqSection">
@@ -1096,7 +1101,29 @@
         <button class="btn" id="download">Download PNG</button>
       </div>
     </div>
+    <!-- Adsterra Banner under the result: 728x90 (728x90_1) on wide screens,
+         320x50 (320x50_1) on phones. Inserted only once the editor is shown,
+         so it never counts impressions while hidden. -->
+    <div class="ad-slot" id="adResult"></div>
   </section>
+  <script>
+  (function () {
+    var ws = document.getElementById("workspace"), slot = document.getElementById("adResult");
+    function show() {
+      if (slot.firstChild || !ws.classList.contains("on")) return;
+      var wide = slot.clientWidth >= 728;
+      var k = wide ? "fbe7c13effe05d4ffc5a891775e5a2ad" : "5efbde126035dc53bcd84c15a77bc076";
+      var w = wide ? 728 : 320, h = wide ? 90 : 50;
+      var f = document.createElement("iframe");
+      f.setAttribute("credentialless", "");
+      f.src = "/ads/banner.html?k=" + k + "&w=" + w + "&h=" + h;
+      f.width = w; f.height = h; f.title = "Advertisement";
+      f.setAttribute("scrolling", "no"); f.setAttribute("frameborder", "0");
+      slot.appendChild(f);
+    }
+    new MutationObserver(show).observe(ws, { attributes: true, attributeFilter: ["class"] });
+  })();
+  </script>
 </main>
 
 <footer>
