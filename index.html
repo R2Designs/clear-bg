@@ -1127,7 +1127,7 @@
     var ws = document.getElementById("workspace"), slot = document.getElementById("adResult");
     function show() {
       if (slot.firstChild || !ws.classList.contains("on")) return;
-      var wide = slot.clientWidth >= 728;
+      var wide = ws.clientWidth >= 760;
       var k = wide ? "fbe7c13effe05d4ffc5a891775e5a2ad" : "5efbde126035dc53bcd84c15a77bc076";
       var w = wide ? 728 : 320, h = wide ? 90 : 50;
       var f = document.createElement("iframe");
