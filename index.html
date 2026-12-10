@@ -927,7 +927,23 @@
   <div class="error" id="error"></div>
 
   <!-- Adsterra Native Banner (NativeBanner_1): visible on the landing page and above the editor -->
-  <div class="ad-slot" id="adTop"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/293f888a55ccf5acb5cf1afd379490ad"></script><div id="container-293f888a55ccf5acb5cf1afd379490ad"></div></div>
+  <div class="ad-slot" id="adTop"><iframe credentialless id="adTopFrame" src="/ads/native.html" width="728" height="0" scrolling="no" frameborder="0" title="Advertisement" style="width:100%"></iframe></div>
+  <script>
+  (function () {
+    // Same-origin frame: keep its height and text color in step with the page.
+    var f = document.getElementById("adTopFrame");
+    function sync() {
+      try {
+        var d = f.contentDocument;
+        if (!d || !d.body) return;
+        d.body.style.color = getComputedStyle(document.body).color;
+        var h = d.body.scrollHeight;
+        if (h && Math.abs(h - f.offsetHeight) > 2) f.style.height = h + "px";
+      } catch (e) {}
+    }
+    setInterval(sync, 1000);
+  })();
+  </script>
 
   <div id="infoSections">
     <section class="info-section">
